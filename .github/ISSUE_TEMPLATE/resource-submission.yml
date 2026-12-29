@@ -1,0 +1,109 @@
+name: 资料投稿（课程笔记 / 速查表 / 避坑指南）
+description: 向 UniNotes 投稿合规原创学习资料，维护者经三色灯审核与 PDF 清洗后入库共享。
+title: "[投稿] "
+labels:
+  - submission
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢参与开源共创！请如实填写课程与资料信息，并务必完成底部的**合规红线确认**。
+        若文件较大不便直接上传至 Issue 附件，请提供可公开访问的下载链接，维护者审核并清洗元数据后会统一归档托管。
+
+  - type: input
+    id: course_name
+    attributes:
+      label: 课程名称
+      placeholder: 例如：地理信息系统空间分析
+    validations:
+      required: true
+
+  - type: input
+    id: college
+    attributes:
+      label: 所属学院
+      placeholder: 例如：地理科学学院
+    validations:
+      required: true
+
+  - type: dropdown
+    id: exam_type
+    attributes:
+      label: 考核方式
+      description: 选项与站点 src/types/course.ts 中的 ExamType 一一对应
+      options:
+        - open-book（开卷考试）
+        - closed-book（闭卷考试）
+        - paper（课程论文）
+        - project（大作业 / 项目）
+        - other（其他考核）
+    validations:
+      required: true
+
+  - type: dropdown
+    id: resource_type
+    attributes:
+      label: 资料类型
+      description: 选项与站点 src/types/course.ts 中的 ResourceType 一一对应
+      options:
+        - cheat-sheet（开卷速查表）
+        - notes（个人复习笔记）
+        - outline（复习提纲 / 思维导图）
+        - recall（考后重点回忆，脱敏不含原题逐字稿）
+        - lab-guide（实验 / 大作业避坑指南）
+    validations:
+      required: true
+
+  - type: input
+    id: teacher
+    attributes:
+      label: 授课老师
+      placeholder: 例如：陈志远
+    validations:
+      required: true
+
+  - type: input
+    id: semester
+    attributes:
+      label: 适用学期
+      placeholder: 例如：2026-秋
+    validations:
+      required: true
+
+  - type: input
+    id: contributor
+    attributes:
+      label: 贡献者署名
+      description: 可填写昵称或“匿名同学”（荣誉贡献榜仅统计非匿名署名）
+      placeholder: 匿名同学
+    validations:
+      required: true
+
+  - type: textarea
+    id: course_tips
+    attributes:
+      label: 给后来人的避坑提示（选填）
+      placeholder: 例如：做缓冲区与面积量算前务必先检查投影坐标系；实验三建议提前熟悉多线程断点调试。
+    validations:
+      required: false
+
+  - type: textarea
+    id: resource_link
+    attributes:
+      label: 资料下载链接或附件说明
+      description: 可直接将 PDF 拖拽至下方编辑区上传，或粘贴有效下载链接与一句话简介。
+      placeholder: 请拖拽上传 PDF 文件，或填写下载链接及简要说明…
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: compliance_confirm
+    attributes:
+      label: 合规红线强制确认（缺一不可）
+      options:
+        - label: 我确认该资料为个人原创整理、脱敏后的考点结构回忆提纲（不含原题逐字稿）或更换场景与数据的原创变式练手卷。
+          required: true
+        - label: 我确认该资料不包含未经授权的教师原版 PPT / 导出课件 PDF、老师在课程群发放的原版练习卷、官方期末原卷或盗版教材扫描件。
+          required: true
+        - label: 我确认已清除（或知晓将由维护工具清除）个人学号、手机号、真实邮箱等隐私信息，且同意在 UniNotes 上免费开源共享。
+          required: true

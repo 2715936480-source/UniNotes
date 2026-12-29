@@ -1,0 +1,49 @@
+name: 教师 / 版权方下架申请
+description: 供授课教师或版权方申请移除不适宜公开展示的资料或链接。
+title: "[下架申请] "
+labels:
+  - takedown
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **私密响应提示：** 本 Issue 表单内容对公众可见。如您不希望在公开页面留言或不便提供身份信息，**强烈建议优先通过站点页脚 / README 中的下架邮箱私密联系我们**，我们将在核实后第一时间移除对应链接与文件。
+
+  - type: input
+    id: target_resource
+    attributes:
+      label: 涉及课程与资料名称
+      description: 请填写课程名、资料标题或对应页面 URL，便于我们精确定位。
+      placeholder: 例如：线性代数 A - 某份复习提纲（或附上页面链接）
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reason
+    attributes:
+      label: 下架原因
+      options:
+        - 涉及授课教师课件 / PPT 版权
+        - 涉及课程练习卷 / 考核相关未公开材料
+        - 涉及出版社教材或第三方版权
+        - 涉及个人隐私信息泄露
+        - 其他原因
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: 具体说明
+      placeholder: 请说明需要下架的范围或补充沟通信息，核实后我们将立即处理并回复。
+    validations:
+      required: true
+
+  - type: input
+    id: contact
+    attributes:
+      label: 联系确认方式（选填）
+      description: 为保护隐私，请勿在公开 Issue 中填写私人手机号或身份证号；如需私密核验请改用下架邮箱。
+      placeholder: 例如：已同步发送邮件至下架邮箱 / 学院办公邮箱
+    validations:
+      required: false

@@ -1,0 +1,54 @@
+name: 资料勘误 / 失效反馈
+description: 反馈笔记笔误、公式错误、内容过时、下载链接失效或疑似违规内容。
+title: "[勘误反馈] "
+labels:
+  - errata
+body:
+  - type: markdown
+    attributes:
+      value: |
+        资料由同学自发整理，难免偶有笔误，感谢帮助大家对照课本共同修正！
+
+  - type: input
+    id: course_name
+    attributes:
+      label: 课程名称
+      placeholder: 例如：地理信息系统空间分析
+    validations:
+      required: true
+
+  - type: input
+    id: resource_title
+    attributes:
+      label: 资料标题
+      placeholder: 例如：空间分析开卷速查表（坐标系 / 叠加 / 插值全整理）
+    validations:
+      required: true
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: 问题类型
+      options:
+        - 公式 / 概念笔误
+        - 内容已过时
+        - 链接失效
+        - 疑似违规内容
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: 具体页码 / 章节位置（选填）
+      placeholder: 例如：第 2 页第 3 节克里金插值对比表
+    validations:
+      required: false
+
+  - type: textarea
+    id: details
+    attributes:
+      label: 详细说明与修正建议
+      placeholder: 请描述发现的问题、课本对照依据或建议修改后的正确表述。
+    validations:
+      required: true

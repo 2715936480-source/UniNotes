@@ -23,9 +23,11 @@ export const siteConfig: SiteConfig = {
     '由在校同学自发整理并开源维护。无需转发集赞、无需注册登录、不限速直接预览与下载，让认真整理的笔记帮助更多人。',
   anonymousLabel: '匿名同学',
   repoUrl: 'https://github.com/your-org/UniNotes',
-  submitFormUrl: 'https://docs.qq.com/form/page/example-uninotes-submit',
+  // 默认指向仓库投稿 Issue Form；也可一键替换为腾讯文档/飞书表单等外部投稿链接
+  submitFormUrl: 'https://github.com/your-org/UniNotes/issues/new?template=resource-submission.yml',
+  // 默认指向仓库勘误 Issue Form（支持自动填充 title / course_name / resource_title / details）
   errataUrlTemplate:
-    'https://github.com/your-org/UniNotes/issues/new?title={title}&body={body}',
+    'https://github.com/your-org/UniNotes/issues/new?template=errata-report.yml&title={title}&course_name={course}&resource_title={resource}&details={body}',
   takedownEmail: 'takedown@uninotes.example.edu.cn',
   openSourceNotice:
     '资料由同学自发整理，难免偶有笔误，欢迎对照课本并反馈勘误。',
@@ -66,6 +68,8 @@ export function buildErrataUrl(courseName: string, resourceTitle?: string): stri
 
   return siteConfig.errataUrlTemplate
     .replace('{title}', encodeURIComponent(titleText))
+    .replace('{course}', encodeURIComponent(courseName))
+    .replace('{resource}', encodeURIComponent(resourceTitle ?? ''))
     .replace('{body}', encodeURIComponent(bodyLines.join('\n')));
 }
 
