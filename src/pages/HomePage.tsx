@@ -1,9 +1,16 @@
 import { useMemo, useState } from 'react';
-import { BookOpenCheck, ExternalLink, SearchX, Sparkles } from 'lucide-react';
+import {
+  BookOpenCheck,
+  ExternalLink,
+  Inbox,
+  Mail,
+  SearchX,
+  Sparkles,
+} from 'lucide-react';
 import { ContributorBoard } from '../components/ContributorBoard';
 import { CourseCard } from '../components/CourseCard';
 import { SearchAndFilter } from '../components/SearchAndFilter';
-import { siteConfig } from '../config/site.config';
+import { resolveSubmitTarget, siteConfig } from '../config/site.config';
 import coursesData from '../data/courses.json';
 import type { Course, ExamType, ResourceType } from '../types/course';
 import { filterAndSearchCourses, getUniqueColleges } from '../utils/search';
@@ -32,6 +39,8 @@ export function HomePage() {
       }),
     [query, college, examType, resourceType],
   );
+
+  const submitTarget = resolveSubmitTarget();
 
   const handleReset = () => {
     setQuery('');
@@ -95,7 +104,36 @@ export function HomePage() {
             onReset={handleReset}
           />
 
-          {matchedCourses.length === 0 ? (
+          {courses.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+              <Inbox className="mx-auto h-9 w-9 text-slate-300" />
+              <h2 className="mt-3 text-base font-semibold text-slate-800">
+                资料库正在整理上线中
+              </h2>
+              <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-slate-500">
+                目前暂无已发布课程。欢迎{siteConfig.universityName}同学率先分享原创复习笔记、开卷速查表或实验避坑指南。
+              </p>
+              <a
+                href={submitTarget.href}
+                {...(submitTarget.isExternal
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+                className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
+              >
+                {submitTarget.isExternal ? (
+                  <>
+                    {submitTarget.label}
+                    <ExternalLink className="h-4 w-4" />
+                  </>
+                ) : (
+                  <>
+                    <Mail className="h-4 w-4" />
+                    {submitTarget.label}
+                  </>
+                )}
+              </a>
+            </div>
+          ) : matchedCourses.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
               <SearchX className="mx-auto h-9 w-9 text-slate-300" />
               <h2 className="mt-3 text-base font-semibold text-slate-800">
@@ -137,13 +175,23 @@ export function HomePage() {
               欢迎提交你整理的个人复习笔记、开卷速查表、复习提纲、考后重点回忆或实验避坑指南。提交时可自由选择署名或「匿名同学」。
             </p>
             <a
-              href={siteConfig.submitFormUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={submitTarget.href}
+              {...(submitTarget.isExternal
+                ? { target: '_blank', rel: 'noopener noreferrer' }
+                : {})}
               className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-slate-800"
             >
-              前往投稿表单
-              <ExternalLink className="h-3.5 w-3.5" />
+              {submitTarget.isExternal ? (
+                <>
+                  {submitTarget.label}
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </>
+              ) : (
+                <>
+                  <Mail className="h-3.5 w-3.5" />
+                  {submitTarget.label}
+                </>
+              )}
             </a>
           </section>
         </div>

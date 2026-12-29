@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import shutil
 from pathlib import Path
 
 import pytest
@@ -20,10 +19,80 @@ from scripts.uninotes_cli.config import DEFAULT_CATALOG_PATH
 from scripts.uninotes_cli.models import Course, ResourceItem
 
 
+def _write_sample_catalog(path: Path) -> Path:
+    """Write an isolated 2-course fixture to `path` (decoupled from real courses.json)."""
+    fixture = [
+        {
+            "id": "gis-spatial-analysis",
+            "code": "GIS301",
+            "name": "地理信息系统空间分析",
+            "college": "林学院",
+            "examType": "open-book",
+            "updatedAt": "2026-12-20",
+            "tips": [
+                {
+                    "id": "gis-tip-1",
+                    "content": "做缓冲区与面积量算前先检查投影坐标系。",
+                    "author": "测试同学A",
+                    "semester": "2026-秋",
+                }
+            ],
+            "resources": [
+                {
+                    "id": "gis-res-1",
+                    "title": "空间分析开卷速查表",
+                    "type": "cheat-sheet",
+                    "teacher": "陈老师",
+                    "semester": "2026-秋",
+                    "fileFormat": "pdf",
+                    "fileSize": "3.8 KB",
+                    "storageKey": "gis/gis-res-1.pdf",
+                    "contributor": "测试同学A",
+                    "highlightTag": "考前速查",
+                    "description": "坐标系与叠加分析核心概念整理。",
+                    "updatedAt": "2026-12-20",
+                }
+            ],
+        },
+        {
+            "id": "linear-algebra-a",
+            "code": "MATH102",
+            "name": "线性代数 A",
+            "college": "理学院",
+            "examType": "closed-book",
+            "updatedAt": "2026-12-18",
+            "tips": [
+                {
+                    "id": "la-tip-1",
+                    "content": "特征值与实对称矩阵正交对角化建议自己推导一遍。",
+                    "author": "测试同学B",
+                    "semester": "2026-秋",
+                }
+            ],
+            "resources": [
+                {
+                    "id": "la-res-1",
+                    "title": "矩阵秩与线性空间复习提纲",
+                    "type": "outline",
+                    "teacher": "周老师",
+                    "semester": "2026-秋",
+                    "fileFormat": "pdf",
+                    "fileSize": "2.4 KB",
+                    "storageKey": "math/la-res-1.pdf",
+                    "contributor": "测试同学B",
+                    "updatedAt": "2026-12-18",
+                }
+            ],
+        },
+    ]
+    path.write_text(json.dumps(fixture, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return path
+
+
 def test_validate_real_courses_json_read_only() -> None:
     courses = load_and_validate_catalog(DEFAULT_CATALOG_PATH)
-    assert len(courses) == 5
-    assert any(c.id == "gis-spatial-analysis" for c in courses)
+    assert isinstance(courses, list)
+    assert all(isinstance(course, Course) for course in courses)
 
 
 def test_format_file_size() -> None:
@@ -33,10 +102,11 @@ def test_format_file_size() -> None:
 
 
 def test_rejects_duplicate_course_and_resource_ids(tmp_path: Path) -> None:
-    sample_copy = tmp_path / "courses.json"
-    shutil.copy2(DEFAULT_CATALOG_PATH, sample_copy)
+    sample_copy = _write_sample_catalog(tmp_path / "courses.json")
 
     courses = load_and_validate_catalog(sample_copy)
+    assert len(courses) == 2
+
     # Duplicate course ID
     dup_course = courses[0].model_copy(deep=True)
     dup_course.resources = []
@@ -52,8 +122,7 @@ def test_rejects_duplicate_course_and_resource_ids(tmp_path: Path) -> None:
 
 
 def test_add_resource_existing_and_new_course_atomic(tmp_path: Path) -> None:
-    catalog_copy = tmp_path / "courses.json"
-    shutil.copy2(DEFAULT_CATALOG_PATH, catalog_copy)
+    catalog_copy = _write_sample_catalog(tmp_path / "courses.json")
 
     dummy_pdf = tmp_path / "new-note.pdf"
     dummy_pdf.write_bytes(b"%PDF-1.4\n" + b"0" * 4096)
@@ -64,7 +133,7 @@ def test_add_resource_existing_and_new_course_atomic(tmp_path: Path) -> None:
         resource_id="gis-res-test-99",
         title="测试新增复习笔记",
         resource_type="notes",
-        teacher="陈志远",
+        teacher="陈老师",
         semester="2026-秋",
         file_format="pdf",
         storage_key="gis/gis-res-test-99.pdf",
@@ -111,14 +180,14 @@ def test_add_resource_existing_and_new_course_atomic(tmp_path: Path) -> None:
         contributor="匿名同学",
         local_file=dummy_pdf,
         course_name="数据结构与算法",
-        college="计算机科学与技术学院",
+        college="信息学院",
         exam_type="closed-book",
         course_code="CS201",
         updated_at="2026-12-29",
     )
     assert isinstance(new_course, Course)
     assert isinstance(new_course.resources[0], ResourceItem)
-    assert len(load_and_validate_catalog(catalog_copy)) == 6
+    assert len(load_and_validate_catalog(catalog_copy)) == 3
 
 
 def test_cli_ingest_blocks_red_and_allows_force_on_tmp_path(tmp_path: Path) -> None:
@@ -144,8 +213,7 @@ def test_cli_ingest_blocks_red_and_allows_force_on_tmp_path(tmp_path: Path) -> N
     with red_pdf.open("wb") as fp:
         writer.write(fp)
 
-    catalog_copy = tmp_path / "courses.json"
-    shutil.copy2(DEFAULT_CATALOG_PATH, catalog_copy)
+    catalog_copy = _write_sample_catalog(tmp_path / "courses.json")
     out_dir = tmp_path / "processed"
 
     # Without --force: blocked with exit code 2
@@ -188,7 +256,7 @@ def test_cli_ingest_blocks_red_and_allows_force_on_tmp_path(tmp_path: Path) -> N
             "--type",
             "notes",
             "--teacher",
-            "陈志远",
+            "陈老师",
             "--semester",
             "2026-秋",
             "--storage-key",

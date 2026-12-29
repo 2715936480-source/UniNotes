@@ -1,5 +1,5 @@
-import { Award, ExternalLink } from 'lucide-react';
-import { siteConfig } from '../config/site.config';
+import { Award, ExternalLink, Mail } from 'lucide-react';
+import { resolveSubmitTarget } from '../config/site.config';
 import type { Course } from '../types/course';
 import { aggregateContributors } from '../utils/contributors';
 
@@ -16,6 +16,7 @@ function getRankBadgeClass(index: number): string {
 
 export function ContributorBoard({ courses }: ContributorBoardProps) {
   const contributors = aggregateContributors(courses);
+  const submitTarget = resolveSubmitTarget();
 
   return (
     <aside
@@ -69,13 +70,23 @@ export function ContributorBoard({ courses }: ContributorBoardProps) {
 
       <div className="mt-4 border-t border-slate-100 pt-3.5">
         <a
-          href={siteConfig.submitFormUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={submitTarget.href}
+          {...(submitTarget.isExternal
+            ? { target: '_blank', rel: 'noopener noreferrer' }
+            : {})}
           className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50/60 px-3 py-2 text-xs font-medium text-indigo-700 transition-colors hover:bg-indigo-50"
         >
-          我也要分享笔记上榜
-          <ExternalLink className="h-3.5 w-3.5" />
+          {submitTarget.isExternal ? (
+            <>
+              我也要分享笔记上榜
+              <ExternalLink className="h-3.5 w-3.5" />
+            </>
+          ) : (
+            <>
+              <Mail className="h-3.5 w-3.5" />
+              邮箱投稿参与共创
+            </>
+          )}
         </a>
       </div>
     </aside>

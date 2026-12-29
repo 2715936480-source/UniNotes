@@ -73,4 +73,4 @@ macOS / Linux 将 `.venv\Scripts\python.exe` 与 `.venv\Scripts\pytest.exe` 替�
 
 - **欢迎收录**：同学原创整理的复习笔记、开卷速查表、实验 / 大作业避坑指南、脱敏后的考点结构回忆提纲（不含原题逐字稿）以及更换场景与数据的原创变式练手卷。
 - **明确拒收**：未经授权的教师原版 PPT / 导出课件 PDF、老师在课程群发放的原版练习卷与期末原卷、盗版电子教材扫描件、包含个人隐私或商业引流广告的文件。
-- **一键下架通道**：本站为非营利开源学习索引站，资料版权归原整理者所有。如授课教师或相关版权方认为某项内容不适宜公开展示，请直接发送邮件至站点页脚与 `src/config/site.config.ts` 中配置的联系邮箱（默认占位：`takedown@uninotes.example.edu.cn`），或通过仓库 [下架申请表单](.github/ISSUE_TEMPLATE/takedown-request.yml) 留言；核实后我们将在第一时间移除。
+- **一键下架通道**：本站为非营利开源学习索引站，资料版权归原整理者所有。如授课教师或相关版权方认为某项内容不适宜公开展示，请直接发送邮件至站点页脚与 `src/config/site.config.ts` 中配置的联系邮箱 `uninotes_help@126.com`，或通过仓库 [下架申请表单](.github/ISSUE_TEMPLATE/takedown-request.yml) 留言；核实后我们将在第一时间移除。

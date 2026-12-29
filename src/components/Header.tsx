@@ -1,8 +1,9 @@
-import { BookOpen, ExternalLink } from 'lucide-react';
+import { BookOpen, ExternalLink, Mail } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
-import { siteConfig } from '../config/site.config';
+import { resolveSubmitTarget, siteConfig } from '../config/site.config';
 
 export function Header() {
+  const submitTarget = resolveSubmitTarget();
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `rounded-lg px-3 py-1.5 text-sm font-medium transition-colors whitespace-nowrap ${
       isActive
@@ -38,14 +39,24 @@ export function Header() {
             关于
           </NavLink>
           <a
-            href={siteConfig.submitFormUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={submitTarget.href}
+            {...(submitTarget.isExternal
+              ? { target: '_blank', rel: 'noopener noreferrer' }
+              : {})}
             className="ml-1 inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-indigo-700 whitespace-nowrap"
           >
-            <span>投稿</span>
-            <span className="hidden sm:inline">分享</span>
-            <ExternalLink className="h-3.5 w-3.5" />
+            {submitTarget.isExternal ? (
+              <>
+                <span>投稿</span>
+                <span className="hidden sm:inline">分享</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </>
+            ) : (
+              <>
+                <Mail className="h-3.5 w-3.5" />
+                <span>投稿</span>
+              </>
+            )}
           </a>
         </nav>
       </div>
