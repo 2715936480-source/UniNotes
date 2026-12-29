@@ -1,0 +1,255 @@
+[
+  {
+    "id": "gis-spatial-analysis",
+    "code": "GIS301",
+    "name": "地理信息系统空间分析",
+    "college": "地理科学学院",
+    "examType": "open-book",
+    "updatedAt": "2026-12-20",
+    "tips": [
+      {
+        "id": "gis-tip-1",
+        "content": "做缓冲区与面积量算前务必先检查投影坐标系（建议统一到 CGCS2000 对应分带），直接用经纬度坐标系计算会导致结果严重失真。",
+        "author": "林疏桐",
+        "semester": "2026-秋"
+      },
+      {
+        "id": "gis-tip-2",
+        "content": "开卷考核重在方法选型与流程阐述，提前按“输入数据 → 关键参数 → 结果检验”整理速查目录，考场检索效率会高很多。",
+        "author": "匿名同学",
+        "semester": "2026-秋"
+      }
+    ],
+    "resources": [
+      {
+        "id": "gis-res-1",
+        "title": "空间分析开卷速查表（坐标系 / 叠加 / 插值全整理）",
+        "type": "cheat-sheet",
+        "teacher": "陈志远",
+        "semester": "2026-秋",
+        "fileFormat": "pdf",
+        "fileSize": "3.8 KB",
+        "storageKey": "sample-files/demo-open-book-notes.pdf",
+        "contributor": "林疏桐",
+        "highlightTag": "97分高分整理",
+        "description": "浓缩投影转换、Intersect/Union/Clip 对比与克里金插值参数检查清单（Phase 1 样例 PDF）。",
+        "updatedAt": "2026-12-20"
+      },
+      {
+        "id": "gis-res-2",
+        "title": "ArcGIS Pro 空间分析上机实验常见报错汇总",
+        "type": "lab-guide",
+        "teacher": "陈志远",
+        "semester": "2026-秋",
+        "fileFormat": "pdf",
+        "fileSize": "3.8 KB",
+        "storageKey": "sample-files/demo-review-outline.pdf",
+        "contributor": "周望舒",
+        "description": "记录栅格重分类空值处理、中文路径报错与拓扑碎面清理步骤（Phase 1 样例 PDF）。",
+        "updatedAt": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "id": "linear-algebra-a",
+    "code": "MATH102",
+    "name": "线性代数 A",
+    "college": "数学科学学院",
+    "examType": "closed-book",
+    "updatedAt": "2026-12-18",
+    "tips": [
+      {
+        "id": "la-tip-1",
+        "content": "闭卷复习切忌只背公式结论，矩阵秩不等式、实对称矩阵正交对角化的推导条件务必自己动手写一遍。",
+        "author": "陆知行",
+        "semester": "2026-秋"
+      },
+      {
+        "id": "la-tip-2",
+        "content": "判断向量组线性相关性时，优先尝试构造齐次线性方程组或用行列式判定，能避免不少符号计算失误。",
+        "author": "林疏桐",
+        "semester": "2026-春"
+      }
+    ],
+    "resources": [
+      {
+        "id": "la-res-1",
+        "title": "行列式、矩阵秩与特征值复习提纲 / 导图",
+        "type": "outline",
+        "teacher": "周明德",
+        "semester": "2026-秋",
+        "fileFormat": "pdf",
+        "fileSize": "3.8 KB",
+        "storageKey": "sample-files/demo-review-outline.pdf",
+        "contributor": "陆知行",
+        "description": "按章节串联核心定理与等价命题链条，适合考前两周快速过一遍（Phase 1 样例 PDF）。",
+        "updatedAt": "2026-12-18"
+      },
+      {
+        "id": "la-res-2",
+        "title": "期末考后重点知识点与证明思路回忆",
+        "type": "recall",
+        "teacher": "周明德",
+        "semester": "2026-春",
+        "fileFormat": "pdf",
+        "fileSize": "3.8 KB",
+        "storageKey": "sample-files/demo-review-outline.pdf",
+        "contributor": "林疏桐",
+        "description": "根据课后梳理的考察重点范围与高频易错条件总结，非原卷内容（Phase 1 样例 PDF）。",
+        "updatedAt": "2026-07-05"
+      }
+    ]
+  },
+  {
+    "id": "operating-systems",
+    "code": "CS305",
+    "name": "操作系统原理与实验",
+    "college": "计算机科学与技术学院",
+    "examType": "project",
+    "updatedAt": "2026-12-12",
+    "tips": [
+      {
+        "id": "os-tip-1",
+        "content": "进程调度与互斥锁实验建议早点开始写单元测试，并用 gdb 多线程断点定位死锁，不要只靠 printf 盲猜。",
+        "author": "陈星河",
+        "semester": "2026-秋"
+      },
+      {
+        "id": "os-tip-2",
+        "content": "课程答辩会重点追问页表回收时机和边界内存泄露，报告里最好附上设计取舍与测试覆盖截图。",
+        "author": "匿名同学",
+        "semester": "2026-秋"
+      }
+    ],
+    "resources": [
+      {
+        "id": "os-res-1",
+        "title": "内核实验环境搭建与并发调试避坑指南",
+        "type": "lab-guide",
+        "teacher": "王建国",
+        "semester": "2026-秋",
+        "fileFormat": "pdf",
+        "fileSize": "3.8 KB",
+        "storageKey": "sample-files/demo-open-book-notes.pdf",
+        "contributor": "陈星河",
+        "highlightTag": "实验满分踩坑记录",
+        "description": "整理 QEMU 联调配置、竞态条件排查与内存泄露检测常用命令（Phase 1 样例 PDF）。",
+        "updatedAt": "2026-12-12"
+      },
+      {
+        "id": "os-res-2",
+        "title": "进程管理与虚拟内存个人复习笔记",
+        "type": "notes",
+        "teacher": "王建国",
+        "semester": "2026-春",
+        "fileFormat": "pdf",
+        "fileSize": "3.8 KB",
+        "storageKey": "sample-files/demo-review-outline.pdf",
+        "contributor": "匿名同学",
+        "description": "对照教材整理的个人读书笔记，重点标注页面置换算法比较（Phase 1 样例 PDF）。",
+        "updatedAt": "2026-06-28"
+      }
+    ]
+  },
+  {
+    "id": "macroeconomics",
+    "code": "ECON201",
+    "name": "宏观经济学",
+    "college": "经济与管理学院",
+    "examType": "paper",
+    "updatedAt": "2026-12-05",
+    "tips": [
+      {
+        "id": "econ-tip-1",
+        "content": "课程论文尽量围绕具体政策变量或小切口实证问题展开，避免只做空泛的概念综述。",
+        "author": "林疏桐",
+        "semester": "2026-秋"
+      },
+      {
+        "id": "econ-tip-2",
+        "content": "画 IS-LM 与 AS-AD 图形时记得标清坐标轴变量、移动方向以及短期与长期均衡的区分。",
+        "author": "陆知行",
+        "semester": "2026-春"
+      }
+    ],
+    "resources": [
+      {
+        "id": "econ-res-1",
+        "title": "宏观核心模型与政策传导个人复习笔记",
+        "type": "notes",
+        "teacher": "沈静雯",
+        "semester": "2026-秋",
+        "fileFormat": "pdf",
+        "fileSize": "3.8 KB",
+        "storageKey": "sample-files/demo-review-outline.pdf",
+        "contributor": "林疏桐",
+        "description": "系统整理 GDP 核算、乘数效应与财政货币政策搭配逻辑（Phase 1 样例 PDF）。",
+        "updatedAt": "2026-12-05"
+      },
+      {
+        "id": "econ-res-2",
+        "title": "课程论文选题框架与统计数据来源清单",
+        "type": "outline",
+        "teacher": "沈静雯",
+        "semester": "2026-春",
+        "fileFormat": "pdf",
+        "fileSize": "3.8 KB",
+        "storageKey": "sample-files/demo-open-book-notes.pdf",
+        "contributor": "陆知行",
+        "description": "汇总公开宏观统计数据库入口、文献引用格式及常见问题自查表（Phase 1 样例 PDF）。",
+        "updatedAt": "2026-06-19"
+      }
+    ]
+  },
+  {
+    "id": "modern-biochemistry",
+    "code": "BIO204",
+    "name": "现代生物化学基础",
+    "college": "生命科学学院",
+    "examType": "other",
+    "updatedAt": "2026-11-30",
+    "tips": [
+      {
+        "id": "bio-tip-1",
+        "content": "该课程结合课堂汇报与综合测评，建议把糖酵解、三羧酸循环和电子传递链放在同一张大图里记忆。",
+        "author": "许清晏",
+        "semester": "2026-秋"
+      },
+      {
+        "id": "bio-tip-2",
+        "content": "酶动力学部分要区分竞争性与非竞争性抑制对 Km 和 Vmax 的影响，汇报答辩时经常会被问到。",
+        "author": "匿名同学",
+        "semester": "2026-秋"
+      }
+    ],
+    "resources": [
+      {
+        "id": "bio-res-1",
+        "title": "三大代谢通路关键限速酶与能量核算速查表",
+        "type": "cheat-sheet",
+        "teacher": "赵文慧",
+        "semester": "2026-秋",
+        "fileFormat": "pdf",
+        "fileSize": "3.8 KB",
+        "storageKey": "sample-files/demo-open-book-notes.pdf",
+        "contributor": "许清晏",
+        "highlightTag": "代谢通路一图梳理",
+        "description": "汇总关键催化酶、辅酶变化与净 ATP 产出对照表格（Phase 1 样例 PDF）。",
+        "updatedAt": "2026-11-30"
+      },
+      {
+        "id": "bio-res-2",
+        "title": "课堂展示与阶段测评重点回忆笔记",
+        "type": "recall",
+        "teacher": "赵文慧",
+        "semester": "2026-秋",
+        "fileFormat": "pdf",
+        "fileSize": "3.8 KB",
+        "storageKey": "sample-files/demo-review-outline.pdf",
+        "contributor": "匿名同学",
+        "description": "整理课堂高频追问的机理知识点与易混淆概念辨析（Phase 1 样例 PDF）。",
+        "updatedAt": "2026-11-18"
+      }
+    ]
+  }
+]
