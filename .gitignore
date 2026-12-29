@@ -5,3 +5,17 @@ dist
 .env.*.local
 *.log
 .DS_Store
+
+# Python local CLI & virtual environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local temporary PDF processing exports
+tmp/
+processed_pdfs/
+output/

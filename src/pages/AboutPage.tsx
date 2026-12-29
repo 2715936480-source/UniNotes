@@ -1,6 +1,7 @@
 import {
   CheckCircle2,
   ExternalLink,
+  Lightbulb,
   Mail,
   ShieldCheck,
   XCircle,
@@ -30,11 +31,9 @@ export function AboutPage() {
             <h2 className="text-base font-semibold">欢迎投稿的内容类型</h2>
           </div>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-600">
-            <li>• 个人复习笔记与重难点总结</li>
-            <li>• 开卷速查表、章节索引与知识框架对照表</li>
-            <li>• 复习提纲、思维导图与课程论文选题经验</li>
-            <li>• 考后重点回忆（知识范围与易错概念梳理）</li>
-            <li>• 实验 / 大作业环境搭建与调试避坑指南</li>
+            {siteConfig.acceptedContentRules.map((rule) => (
+              <li key={rule}>• {rule}</li>
+            ))}
           </ul>
         </section>
 
@@ -44,13 +43,24 @@ export function AboutPage() {
             <h2 className="text-base font-semibold">明确拒收的合规红线</h2>
           </div>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-600">
-            <li>• 未经授权的完整出版教材扫描件</li>
-            <li>• 涉及版权限制且教师明确禁止外传的内部材料</li>
-            <li>• 任何侵犯他人隐私、学号成绩单或实名聊天截图</li>
-            <li>• 夹带商业引流二维码、付费课程广告或无关外链的文件</li>
+            {siteConfig.rejectedContentRules.map((rule) => (
+              <li key={rule}>• {rule}</li>
+            ))}
           </ul>
         </section>
       </div>
+
+      <section className="mt-6 rounded-2xl border border-sky-200/80 bg-sky-50/50 p-5 shadow-xs sm:p-6">
+        <div className="flex items-center gap-2 text-sky-900">
+          <Lightbulb className="h-5 w-5 text-sky-600" />
+          <h2 className="text-base font-semibold">安全重构与合规投稿建议</h2>
+        </div>
+        <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-700">
+          {siteConfig.safeRewriteTips.map((tip) => (
+            <li key={tip}>• {tip}</li>
+          ))}
+        </ul>
+      </section>
 
       <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
         <div className="flex items-center gap-2 text-slate-900">
@@ -64,11 +74,11 @@ export function AboutPage() {
           </li>
           <li>
             <span className="font-semibold text-slate-900">2. 合规审核：</span>
-            维护者确认不含隐私与版权敏感内容后，统一归档至外部对象存储（Cloudflare R2 / GitHub Releases）。
+            维护者通过本地排雷与 AI 三色灯初筛，确认不含原版课件、原卷、隐私与版权敏感内容，并自动清空 PDF 元数据、叠加防倒卖页脚后归档至外部对象存储（Cloudflare R2 / GitHub Releases）。
           </li>
           <li>
             <span className="font-semibold text-slate-900">3. 更新索引：</span>
-            在仓库的 <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">src/data/courses.json</code> 中新增条目，站点自动构建并即时上线。
+            通过强 Schema 校验将条目原子写入 <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">src/data/courses.json</code>，站点自动构建并即时上线。
           </li>
         </ol>
 
