@@ -1,19 +1,10 @@
-import {
-  AlertCircle,
-  Calendar,
-  Download,
-  Eye,
-  GraduationCap,
-  HardDrive,
-  Sparkles,
-  User,
-} from 'lucide-react';
 import { buildErrataUrl } from '../config/site.config';
+import { useI18n } from '../i18n/LanguageContext';
 import {
-  FILE_FORMAT_LABELS,
-  RESOURCE_TYPE_LABELS,
-  type ResourceItem,
-} from '../types/course';
+  translateContributor,
+  translateResourceType,
+} from '../i18n/translations';
+import { FILE_FORMAT_LABELS, type ResourceItem } from '../types/course';
 import {
   getDownloadFilename,
   isPreviewableInBrowser,
@@ -31,111 +22,105 @@ export function ResourceList({
   resources,
   onPreview,
 }: ResourceListProps) {
+  const { lang, t } = useI18n();
+
   if (resources.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-300 bg-white px-4 py-10 text-center text-sm text-slate-500">
-        该课程暂未收录资料，欢迎点击页面右上角「投稿分享」成为首位贡献者。
+      <div className="rounded-[4px] border border-[#D4D4D8] bg-white px-4 py-12 text-center text-sm text-[#4B5563] dark:border-[#27302D] dark:bg-[#141918] dark:text-[#9CA3AF]">
+        {t.noResourcesYet}
       </div>
     );
   }
 
   return (
-    <div className="space-y-4">
-      {resources.map((item) => {
-        const resolvedUrl = resolveStorageUrl(item.storageKey);
-        const canPreview = isPreviewableInBrowser(item.fileFormat) && Boolean(resolvedUrl);
-        const downloadName = getDownloadFilename(item.storageKey, item.title);
-        const errataUrl = buildErrataUrl(courseName, item.title);
+    <div className="overflow-hidden rounded-[4px] border border-[#D4D4D8] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] dark:border-[#27302D] dark:bg-[#141918] dark:shadow-none">
+      <div className="hidden border-b border-[#D4D4D8] bg-[#F3F4F6] px-5 py-2.5 text-xs font-bold text-[#111827] md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-4 dark:border-[#27302D] dark:bg-[#1B2220] dark:text-[#F3F4F6]">
+        <span>{t.resourcesTableHeader}</span>
+        <span className="pr-1">{t.actionsTableHeader}</span>
+      </div>
 
-        return (
-          <article
-            key={item.id}
-            className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition-colors hover:border-slate-300 sm:p-5"
-          >
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700 ring-1 ring-inset ring-indigo-200/70">
-                {RESOURCE_TYPE_LABELS[item.type]}
-              </span>
-              <span className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-medium text-slate-600">
-                {FILE_FORMAT_LABELS[item.fileFormat]}
-              </span>
-              {item.highlightTag && (
-                <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800 ring-1 ring-inset ring-amber-200/70">
-                  <Sparkles className="h-3 w-3 shrink-0" />
-                  {item.highlightTag}
-                </span>
-              )}
-            </div>
+      <ul className="divide-y divide-[#E5E7EB] dark:divide-[#27302D]">
+        {resources.map((item) => {
+          const resolvedUrl = resolveStorageUrl(item.storageKey);
+          const canPreview =
+            isPreviewableInBrowser(item.fileFormat) && Boolean(resolvedUrl);
+          const downloadName = getDownloadFilename(item.storageKey, item.title);
+          const errataUrl = buildErrataUrl(courseName, item.title);
 
-            <h3 className="mt-3 text-base font-semibold leading-snug text-slate-900 sm:text-lg">
-              {item.title}
-            </h3>
+          const metaParts = [
+            item.teacher,
+            item.semester,
+            item.fileSize,
+            translateContributor(item.contributor, lang),
+            item.updatedAt,
+          ].filter(Boolean);
 
-            {item.description && (
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                {item.description}
-              </p>
-            )}
+          return (
+            <li
+              key={item.id}
+              className="flex flex-col gap-3 px-5 py-4 transition-colors hover:bg-[#F9FAFB] md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-6 dark:hover:bg-[#1B2220]"
+            >
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-[15px] font-bold leading-snug text-[#111827] dark:text-[#F3F4F6]">
+                    {item.title}
+                  </h3>
+                  <span className="inline-flex items-center rounded-[2px] bg-[#F3F4F6] px-2 py-0.5 text-xs font-normal text-[#1F2937] dark:bg-[#1E2623] dark:text-[#D1D5DB]">
+                    {translateResourceType(item.type, lang)}
+                  </span>
+                  <span className="inline-flex items-center rounded-[2px] border border-[#D1D5DB] bg-white px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#374151] dark:border-[#34403C] dark:bg-[#111615] dark:text-[#D1D5DB]">
+                    {FILE_FORMAT_LABELS[item.fileFormat]}
+                  </span>
+                  {item.highlightTag && (
+                    <span className="inline-flex items-center rounded-[2px] bg-[#F3F4F6] px-2 py-0.5 text-xs font-semibold text-[#155E3D] dark:bg-[#1E2623] dark:text-[#34D399]">
+                      {item.highlightTag}
+                    </span>
+                  )}
+                </div>
 
-            <dl className="mt-3.5 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-500">
-              <div className="flex items-center gap-1">
-                <GraduationCap className="h-3.5 w-3.5 text-slate-400" />
-                <dt className="sr-only">授课老师</dt>
-                <dd>教师：{item.teacher}</dd>
+                {item.description && (
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#374151] dark:text-[#D1D5DB]">
+                    {item.description}
+                  </p>
+                )}
+
+                <p className="mt-1.5 text-xs tabular-nums text-[#4B5563] dark:text-[#9CA3AF]">
+                  {metaParts.join(' · ')}
+                </p>
               </div>
-              <div className="flex items-center gap-1">
-                <Calendar className="h-3.5 w-3.5 text-slate-400" />
-                <dt className="sr-only">适用学期</dt>
-                <dd>{item.semester}</dd>
-              </div>
-              <div className="flex items-center gap-1">
-                <HardDrive className="h-3.5 w-3.5 text-slate-400" />
-                <dt className="sr-only">文件大小</dt>
-                <dd>{item.fileSize}</dd>
-              </div>
-              <div className="flex items-center gap-1">
-                <User className="h-3.5 w-3.5 text-slate-400" />
-                <dt className="sr-only">贡献者</dt>
-                <dd>整理：{item.contributor}</dd>
-              </div>
-            </dl>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex shrink-0 flex-wrap items-center gap-2">
                 {canPreview && (
                   <button
                     type="button"
                     onClick={() => onPreview(item, resolvedUrl)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-1.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-indigo-700"
+                    className="inline-flex h-8 items-center justify-center rounded-[4px] bg-[#15803D] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#16A34A]"
                   >
-                    <Eye className="h-4 w-4" />
-                    在线预览
+                    {t.previewButton}
                   </button>
                 )}
 
                 <a
                   href={resolvedUrl}
                   download={downloadName}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+                  className="inline-flex h-8 items-center justify-center rounded-[4px] border border-[#D1D5DB] bg-white px-3.5 text-xs font-semibold text-[#111827] transition-colors hover:bg-[#F3F4F6] dark:border-[#27302D] dark:bg-[#1B2220] dark:text-[#F3F4F6] dark:hover:bg-[#232C29]"
                 >
-                  <Download className="h-4 w-4" />
-                  下载文件
+                  {t.downloadButton}
+                </a>
+
+                <a
+                  href={errataUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-1.5 text-xs font-medium text-[#4B5563] underline underline-offset-2 transition-colors hover:text-[#111827] dark:text-[#9CA3AF] dark:hover:text-[#34D399]"
+                >
+                  {t.reportButton}
                 </a>
               </div>
-
-              <a
-                href={errataUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 transition-colors hover:text-amber-700"
-              >
-                <AlertCircle className="h-3.5 w-3.5" />
-                勘误反馈
-              </a>
-            </div>
-          </article>
-        );
-      })}
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

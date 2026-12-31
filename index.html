@@ -8,6 +8,22 @@
       content="北京林业大学同学互助整理的零门槛、纯免费课程复习笔记与备考经验共享站，无关注转发套路。"
     />
     <title>UniNotes — 北京林业大学课程笔记与复习资料共享站</title>
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('uninotes-theme');
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          var lang = localStorage.getItem('uninotes-lang');
+          if (lang === 'en') {
+            document.documentElement.lang = 'en';
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

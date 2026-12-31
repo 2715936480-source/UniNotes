@@ -1,161 +1,158 @@
-import { useState } from 'react';
-import {
-  AlertTriangle,
-  ArrowLeft,
-  Building2,
-  Calendar,
-  FileText,
-  Lightbulb,
-  Mail,
-} from 'lucide-react';
-import { Link, useParams } from 'react-router-dom';
+import { useMemo, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { PdfPreviewModal } from '../components/PdfPreviewModal';
 import { ResourceList } from '../components/ResourceList';
 import {
   buildErrataUrl,
   buildTakedownMailto,
-  siteConfig,
+  resolveSubmitTarget,
 } from '../config/site.config';
-import coursesData from '../data/courses.json';
+import { useI18n } from '../i18n/LanguageContext';
 import {
-  EXAM_TYPE_LABELS,
-  type Course,
-  type ResourceItem,
-} from '../types/course';
-
-const courses = coursesData as Course[];
+  translateContributor,
+  translateExamType,
+} from '../i18n/translations';
+import type { ResourceItem } from '../types/course';
+import { buildAppLink, getCatalogCourses } from '../utils/catalog';
 
 export function CourseDetailPage() {
   const { courseId } = useParams<{ courseId: string }>();
+  const { search } = useLocation();
+  const { lang, t } = useI18n();
   const [previewTarget, setPreviewTarget] = useState<{
     resource: ResourceItem;
     url: string;
   } | null>(null);
 
+  const courses = useMemo(() => getCatalogCourses(search), [search]);
   const course = courses.find((item) => item.id === courseId);
+  const submitTarget = resolveSubmitTarget();
+  const backLink = buildAppLink('/', search, { preserveLayout: true });
 
   if (!course) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xs">
-          <h1 className="text-xl font-bold text-slate-900">未找到对应课程</h1>
-          <p className="mt-2 text-sm text-slate-500">
-            该课程可能尚未收录或链接地址已变更。
-          </p>
-          <Link
-            to="/"
-            className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            返回课程列表
-          </Link>
-        </div>
+      <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
+        <h1 className="text-xl font-bold text-[#111827] dark:text-[#F3F4F6]">
+          {t.courseNotFoundTitle}
+        </h1>
+        <p className="mt-2 text-sm text-[#4B5563] dark:text-[#9CA3AF]">
+          {t.courseNotFoundDesc}
+        </p>
+        <Link
+          to={backLink}
+          className="mt-6 inline-flex h-10 items-center gap-1.5 rounded-[4px] border-b-2 border-[#0F5132] bg-[#15803D] px-5 text-sm font-bold text-white transition-colors hover:bg-[#16A34A]"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span>{t.backToCourses}</span>
+        </Link>
       </div>
     );
   }
 
+  const collegeLink = buildAppLink('/', search, {
+    preserveLayout: true,
+    extraParams: { college: course.college },
+  });
+
+  const examLabel = translateExamType(course.examType, lang);
+  const eyebrow = course.code
+    ? `${course.code} | ${examLabel}`
+    : `${course.college} | ${examLabel}`;
+
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
-      <Link
-        to="/"
-        className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-200/60 hover:text-slate-900"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        返回课程列表
-      </Link>
-
-      <header className="mt-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-7">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700 ring-1 ring-inset ring-indigo-200/80">
-            {EXAM_TYPE_LABELS[course.examType]}
-          </span>
-          {course.code && (
-            <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-600">
-              {course.code}
-            </span>
-          )}
-        </div>
-
-        <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-          {course.name}
-        </h1>
-
-        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-500 sm:text-sm">
-          <span className="inline-flex items-center gap-1.5">
-            <Building2 className="h-4 w-4 text-slate-400" />
+    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <header className="border-b border-[#D1D5DB] pb-6 dark:border-[#27302D]">
+        <nav
+          aria-label={t.breadcrumbAria}
+          className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#4B5563] dark:text-[#9CA3AF]"
+        >
+          <Link
+            to={backLink}
+            className="transition-colors hover:text-[#111827] hover:underline dark:hover:text-[#F3F4F6]"
+          >
+            {t.navCourses}
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link
+            to={collegeLink}
+            className="transition-colors hover:text-[#111827] hover:underline dark:hover:text-[#F3F4F6]"
+          >
             {course.college}
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="truncate font-semibold text-[#111827] dark:text-[#F3F4F6]">
+            {course.name}
           </span>
-          <span className="inline-flex items-center gap-1.5">
-            <FileText className="h-4 w-4 text-slate-400" />
-            共 {course.resources.length} 份学习资料
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Calendar className="h-4 w-4 text-slate-400" />
-            索引更新：{course.updatedAt}
-          </span>
+        </nav>
+
+        <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0">
+            <p className="text-xs font-bold tracking-wide text-[#155E3D] uppercase tabular-nums dark:text-[#34D399]">
+              {eyebrow}
+            </p>
+            <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-[#111827] sm:text-[30px] dark:text-[#F3F4F6]">
+              {course.name}
+            </h1>
+
+            <p className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm tabular-nums text-[#374151] dark:text-[#D1D5DB]">
+              <span>{course.college}</span>
+              <span aria-hidden="true" className="text-[#9CA3AF] dark:text-[#4B5563]">
+                ·
+              </span>
+              <span>
+                {course.resources.length} {t.resourcesUnit(course.resources.length)}
+              </span>
+              <span aria-hidden="true" className="text-[#9CA3AF] dark:text-[#4B5563]">
+                ·
+              </span>
+              <span>{t.tipsStat(course.tips.length)}</span>
+              <span aria-hidden="true" className="text-[#9CA3AF] dark:text-[#4B5563]">
+                ·
+              </span>
+              <span>{t.updatedAt(course.updatedAt)}</span>
+            </p>
+          </div>
+
+          <a
+            href={submitTarget.href}
+            {...(submitTarget.isExternal
+              ? { target: '_blank', rel: 'noopener noreferrer' }
+              : {})}
+            className="inline-flex h-9 w-fit shrink-0 items-center justify-center rounded-[4px] border border-[#D1D5DB] bg-white px-4 text-xs font-bold text-[#111827] transition-colors hover:bg-[#F3F4F6] dark:border-[#27302D] dark:bg-[#141918] dark:text-[#F3F4F6] dark:hover:bg-[#1E2623]"
+          >
+            {t.contributeCourse}
+          </a>
         </div>
       </header>
 
-      <div className="mt-5 flex flex-wrap items-start justify-between gap-3 rounded-xl border border-amber-200/80 bg-amber-50/70 px-4 py-3 text-xs leading-relaxed text-amber-900 sm:text-sm">
-        <div className="flex min-w-0 items-start gap-2">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-          <p>{siteConfig.openSourceNotice}</p>
-        </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-3 pl-6 sm:pl-0">
-          <a
-            href={buildErrataUrl(course.name)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium underline decoration-amber-400 underline-offset-2 hover:text-amber-950"
-          >
-            提交课程勘误
-          </a>
-          <a
-            href={buildTakedownMailto(course.name)}
-            className="inline-flex items-center gap-1 font-medium underline decoration-amber-400 underline-offset-2 hover:text-amber-950"
-          >
-            <Mail className="h-3.5 w-3.5" />
-            一键下架
-          </a>
-        </div>
-      </div>
-
-      {course.tips.length > 0 && (
-        <section className="mt-7" aria-label="过来人避坑提示">
-          <div className="mb-3 flex items-center gap-2">
-            <Lightbulb className="h-5 w-5 text-amber-500" />
-            <h2 className="text-lg font-semibold text-slate-900">
-              过来人避坑提示
+      <section className="mt-8" aria-label={t.courseResourcesHeading}>
+        <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-baseline gap-2.5">
+            <h2 className="text-lg font-bold text-[#111827] dark:text-[#F3F4F6]">
+              {t.courseResourcesHeading}
             </h2>
+            <span className="text-sm font-medium tabular-nums text-[#4B5563] dark:text-[#9CA3AF]">
+              {course.resources.length} {t.resourcesUnit(course.resources.length)}
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            {course.tips.map((tip) => (
-              <blockquote
-                key={tip.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-xs"
-              >
-                <p className="text-sm leading-relaxed text-slate-700">
-                  “{tip.content}”
-                </p>
-                <footer className="mt-3 flex items-center justify-between text-xs text-slate-400">
-                  <span>— {tip.author}</span>
-                  <span>{tip.semester}</span>
-                </footer>
-              </blockquote>
-            ))}
+          <div className="flex items-center gap-5 text-xs font-medium text-[#374151] dark:text-[#D1D5DB]">
+            <a
+              href={buildErrataUrl(course.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 transition-colors hover:text-[#155E3D] dark:hover:text-[#34D399]"
+            >
+              {t.reportErrataCourse}
+            </a>
+            <a
+              href={buildTakedownMailto(course.name)}
+              className="underline underline-offset-2 transition-colors hover:text-[#155E3D] dark:hover:text-[#34D399]"
+            >
+              {t.takedownLink}
+            </a>
           </div>
-        </section>
-      )}
-
-      <section className="mt-8" aria-label="资料列表">
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <h2 className="text-lg font-semibold text-slate-900">
-            学习资料列表
-          </h2>
-          <span className="text-xs text-slate-500">
-            直接预览或下载，无登录限制
-          </span>
         </div>
 
         <ResourceList
@@ -164,6 +161,61 @@ export function CourseDetailPage() {
           onPreview={(resource, url) => setPreviewTarget({ resource, url })}
         />
       </section>
+
+      <section className="mt-10" aria-label={t.examTipsHeading}>
+        <div className="mb-4 flex items-baseline gap-2.5">
+          <h2 className="text-lg font-bold text-[#111827] dark:text-[#F3F4F6]">
+            {t.examTipsHeading}
+          </h2>
+          {course.tips.length > 0 && (
+            <span className="text-sm font-medium tabular-nums text-[#4B5563] dark:text-[#9CA3AF]">
+              {t.tipsStat(course.tips.length)}
+            </span>
+          )}
+        </div>
+
+        {course.tips.length === 0 ? (
+          <p className="text-sm text-[#4B5563] dark:text-[#9CA3AF]">
+            {t.noExamTipsYet}
+          </p>
+        ) : (
+          <ul className="space-y-4">
+            {course.tips.map((tip) => (
+              <li
+                key={tip.id}
+                className="border-l-[3px] border-[#155E3D] py-1 pl-4 dark:border-[#34D399]"
+              >
+                <p className="text-sm leading-relaxed text-[#1F2937] dark:text-[#E5E7EB]">
+                  {tip.content}
+                </p>
+                <p className="mt-1.5 text-xs font-medium tabular-nums text-[#4B5563] dark:text-[#9CA3AF]">
+                  {translateContributor(tip.author, lang)} · {tip.semester}
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-[#D1D5DB] pt-5 dark:border-[#27302D]">
+        <Link
+          to={backLink}
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111827] transition-colors hover:text-[#155E3D] dark:text-[#F3F4F6] dark:hover:text-[#34D399]"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span>{t.backToCourses}</span>
+        </Link>
+
+        <a
+          href={submitTarget.href}
+          {...(submitTarget.isExternal
+            ? { target: '_blank', rel: 'noopener noreferrer' }
+            : {})}
+          className="text-sm font-bold text-[#155E3D] underline underline-offset-2 transition-opacity hover:opacity-80 dark:text-[#34D399]"
+        >
+          {t.contributeCourse}
+        </a>
+      </div>
 
       <PdfPreviewModal
         resource={previewTarget?.resource ?? null}

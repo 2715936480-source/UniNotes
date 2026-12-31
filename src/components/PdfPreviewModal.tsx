@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
-import { Download, ExternalLink, X } from 'lucide-react';
+import { ExternalLink, X } from 'lucide-react';
+import { useI18n } from '../i18n/LanguageContext';
+import { translateContributor } from '../i18n/translations';
 import type { ResourceItem } from '../types/course';
 import { getDownloadFilename } from '../utils/storage';
 
@@ -10,6 +12,8 @@ interface PdfPreviewModalProps {
 }
 
 export function PdfPreviewModal({ resource, url, onClose }: PdfPreviewModalProps) {
+  const { lang, t } = useI18n();
+
   useEffect(() => {
     if (!resource) return;
 
@@ -39,56 +43,54 @@ export function PdfPreviewModal({ resource, url, onClose }: PdfPreviewModalProps
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`预览 ${resource.title}`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-3 backdrop-blur-xs sm:p-6"
+      aria-label={`${t.previewButton} ${resource.title}`}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 backdrop-blur-xs sm:p-6 dark:bg-black/75"
       onClick={onClose}
     >
       <div
-        className="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        className="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-[4px] border border-[#D1D5DB] bg-white shadow-[0_8px_24px_rgba(0,0,0,0.2)] dark:border-[#27302D] dark:bg-[#141918]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3 sm:px-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D1D5DB] bg-[#F3F4F6] px-4 py-3 sm:px-5 dark:border-[#27302D] dark:bg-[#1B2220]">
           <div className="min-w-0 flex-1">
-            <h2 className="truncate text-sm font-semibold text-slate-900 sm:text-base">
+            <h2 className="truncate text-sm font-bold text-[#111827] dark:text-[#F3F4F6]">
               {resource.title}
             </h2>
-            <p className="mt-0.5 truncate text-xs text-slate-500">
-              {resource.teacher} · {resource.semester} · {resource.fileSize} · 整理：
-              {resource.contributor}
+            <p className="mt-0.5 truncate text-xs tabular-nums text-[#374151] dark:text-[#9CA3AF]">
+              {resource.teacher} · {resource.semester} · {resource.fileSize} ·{' '}
+              {translateContributor(resource.contributor, lang)}
             </p>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <a
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100"
+              className="inline-flex h-8 items-center gap-1 rounded-[4px] border border-[#D1D5DB] bg-white px-2.5 text-xs font-semibold text-[#111827] transition-colors hover:bg-[#E5E7EB]/60 dark:border-[#27302D] dark:bg-[#141918] dark:text-[#F3F4F6] dark:hover:bg-[#232C29]"
             >
               <ExternalLink className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">新标签页打开</span>
-              <span className="sm:hidden">打开</span>
+              <span>{t.modalOpenNewTab}</span>
             </a>
             <a
               href={url}
               download={downloadName}
-              className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-indigo-700"
+              className="inline-flex h-8 items-center rounded-[4px] bg-[#15803D] px-3 text-xs font-bold text-white transition-colors hover:bg-[#16A34A]"
             >
-              <Download className="h-3.5 w-3.5" />
-              下载
+              {t.downloadButton}
             </a>
             <button
               type="button"
               onClick={onClose}
-              aria-label="关闭预览弹窗"
-              className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-200/80 hover:text-slate-900"
+              aria-label={t.modalCloseAria}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] text-[#374151] transition-colors hover:bg-[#D1D5DB]/60 hover:text-[#111827] dark:text-[#D1D5DB] dark:hover:bg-[#27302D] dark:hover:text-[#F3F4F6]"
             >
-              <X className="h-4.5 w-4.5" />
+              <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        <div className="relative flex-1 bg-slate-100">
+        <div className="relative flex-1 bg-[#F3F4F6] dark:bg-[#0D1110]">
           <iframe
             src={url}
             title={resource.title}
@@ -96,8 +98,8 @@ export function PdfPreviewModal({ resource, url, onClose }: PdfPreviewModalProps
           />
         </div>
 
-        <div className="border-t border-slate-200 bg-slate-50 px-4 py-2 text-center text-xs text-slate-500">
-          采用浏览器原生 PDF 阅读器预览（零重型依赖）。部分手机浏览器若无法内联显示，请点击上方「打开」或「下载」。
+        <div className="border-t border-[#E5E7EB] bg-[#F8F9FA] px-4 py-2 text-center text-xs text-[#6B7280] dark:border-[#27302D] dark:bg-[#1B2220] dark:text-[#9CA3AF]">
+          {t.modalFallbackHint}
         </div>
       </div>
     </div>
